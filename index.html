@@ -645,6 +645,7 @@ footer .logo { color: var(--fg); }
         <li data-i18n="emu.i3">The FX lane, the MFX gestures, echo, hybrid reverb, colour and mastering</li>
         <li data-i18n="emu.i4">8 separate track outputs in your DAW, every parameter automatable</li>
         <li data-i18n="emu.i5">A personal licence for your computer, activated without an internet connection</li>
+        <li data-i18n="emu.i6">An iPad app is on the way: tick the box in the form if you want it, the more requests the sooner it comes</li>
       </ul>
       <p style="margin-top:22px"><a class="btn" href="manual/Drummatic-Emulator-Manual.pdf" download data-i18n="emu.manual">Download the manual (PDF)</a></p>
       <p class="fine" data-i18n="emu.fine">The emulator is a paid download. Send the order with the form: I reply with the price and how to pay, and after the payment I email you the files for your system. Install it, send me the computer code it shows, and you receive your personal licence for that computer.</p>
@@ -661,6 +662,7 @@ footer .logo { color: var(--fg); }
           <label><input type="radio" name="os" value="Linux"> <span>Linux</span></label>
         </div>
       </div>
+      <div class="field"><div class="chips"><label><input type="checkbox" id="e-ipad" name="ipad"> <span data-i18n="fm.ipad">I'm interested in the iPad app (coming soon): count me in</span></label></div></div>
       <div class="field"><label for="e-daw" data-i18n="emu.daw">Your DAW (optional)</label><input id="e-daw" name="daw" data-i18n-ph="emu.daw.ph" placeholder="Ableton Live, Bitwig, Reaper, standalone..."></div>
       <div class="field"><label for="e-note" data-i18n="emu.note">Message (optional)</label><textarea id="e-note" name="note" style="min-height:70px"></textarea></div>
       <div class="err" id="e-err" role="alert"></div>
@@ -710,6 +712,7 @@ footer .logo { color: var(--fg); }
           <label><input type="radio" name="intent" id="f-i3" value="follow"> <span data-i18n="fm.i3">following the project</span></label>
         </div>
       </div>
+      <div class="field"><div class="chips"><label><input type="checkbox" id="f-ipad" name="ipad"> <span data-i18n="fm.ipad">I'm interested in the iPad app (coming soon): count me in</span></label></div></div>
       <div class="field"><label for="f-idea" data-i18n="fm.idea">What should Drummatic become next?</label><textarea id="f-idea" name="idea" data-i18n-ph="fm.idea.ph" placeholder="A feature, a firmware, a sound you are missing"></textarea></div>
       <div class="err" id="f-err" role="alert"></div>
       <button class="btn primary" type="submit" id="f-submit" data-i18n="fm.submit">Prepare my request</button>
@@ -858,6 +861,8 @@ footer .logo { color: var(--fg); }
     "emu.fine": "L'emulatore è un download a pagamento. Manda l'ordine con il modulo: ti rispondo con il prezzo e il modo di pagamento, e dopo il pagamento ti mando per email i file per il tuo sistema. Installalo, mandami il codice del computer che ti mostra e ricevi la tua licenza personale per quel computer.",
     "emu.os": "Il tuo sistema", "emu.daw": "La tua DAW (facoltativo)", "emu.daw.ph": "Ableton Live, Bitwig, Reaper, standalone...", "emu.note": "Messaggio (facoltativo)", "emu.submit": "Prepara il mio ordine",
     "fm.i0": "chiedo un preventivo per un'unità fatta a mano",
+    "fm.ipad": "Mi interessa l'app per iPad (in arrivo): contatemi",
+    "emu.i6": "Un'app per iPad è in arrivo: spunta la casella nel modulo se la vuoi, più richieste arrivano e prima esce",
     "res.eyebrow": "Costruita a mano, una alla volta · lista d'attesa aperta", "res.title": "Prenota una Drummatic", "res.vat": "IVA inclusa · indicativo",
     "res.lede": "In questo periodo non è possibile avviare una produzione commerciale in serie della Drummatic. Posso però costruire e spedire singole macchine, una alla volta, come fa la bottega di un artigiano. Chiedi un preventivo per un'unità e ti rispondo con i tempi e i costi di produzione. Entrare in lista d'attesa per una serie futura non costa niente e non impegna.",
     "res.i1": "Drummatic con l'ultimo LazerDrum installato", "res.i2": "Alimentatore USB-C da 27 W", "res.i3": "Tutti gli aggiornamenti del firmware, gratis", "res.i4": "Il manuale completo in PDF",
@@ -1119,6 +1124,7 @@ footer .logo { color: var(--fg); }
       (lang === "it" ? "Quantità: " : "Units: ") + document.getElementById("f-qty").value,
       (lang === "it" ? "Interesse: " : "Interest: ") + intent
     ];
+    if (document.getElementById("f-ipad").checked) lines.push(lang === "it" ? "App per iPad: mi interessa" : "iPad app: interested");
     var idea = document.getElementById("f-idea").value.trim(); if (idea) lines.push((lang === "it" ? "Idea: " : "Idea: ") + idea);
     var msg = lines.join("\n");
     document.getElementById("f-msg").textContent = msg;
@@ -1159,6 +1165,7 @@ footer .logo { color: var(--fg); }
       (lang === "it" ? "Sistema: " : "System: ") + os,
       "DAW: " + (document.getElementById("e-daw").value.trim() || "-")
     ];
+    if (document.getElementById("e-ipad").checked) lines.push(lang === "it" ? "App per iPad: mi interessa" : "iPad app: interested");
     var note = document.getElementById("e-note").value.trim(); if (note) lines.push((lang === "it" ? "Messaggio: " : "Message: ") + note);
     var msg = lines.join("\n");
     document.getElementById("e-msg").textContent = msg;
