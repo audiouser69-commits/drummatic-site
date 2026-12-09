@@ -644,10 +644,10 @@ footer .logo { color: var(--fg); }
         <li data-i18n="emu.i2">64 synthesis engines and a six-operator FM engine, 8 tracks × 64 steps, locks on every step</li>
         <li data-i18n="emu.i3">The FX lane, the MFX gestures, echo, hybrid reverb, colour and mastering</li>
         <li data-i18n="emu.i4">8 separate track outputs in your DAW, every parameter automatable</li>
-        <li data-i18n="emu.i5">A personal licence that works on all your computers, no internet needed</li>
+        <li data-i18n="emu.i5">A personal licence for your computer, activated without an internet connection</li>
       </ul>
       <p style="margin-top:22px"><a class="btn" href="manual/Drummatic-Emulator-Manual.pdf" download data-i18n="emu.manual">Download the manual (PDF)</a></p>
-      <p class="fine" data-i18n="emu.fine">The emulator is a paid download. Send the order with the form: I reply with the price and how to pay, and after the payment I email you the files for your system and your personal licence.</p>
+      <p class="fine" data-i18n="emu.fine">The emulator is a paid download. Send the order with the form: I reply with the price and how to pay, and after the payment I email you the files for your system. Install it, send me the computer code it shows, and you receive your personal licence for that computer.</p>
     </div>
     <form class="wait" id="emu" novalidate>
       <div class="two">
@@ -854,8 +854,8 @@ footer .logo { color: var(--fg); }
     "emu.lede": "L'emulatore Drummatic è il motore della macchina come strumento VST3 e come app standalone. Usa gli stessi motori di sintesi, lo stesso sequencer e gli stessi effetti dell'hardware, quindi suona esattamente come la Drummatic: un progetto fatto nell'emulatore suona uguale sulla macchina.",
     "emu.i1": "Strumento VST3 e app standalone, per Windows, macOS o Linux", "emu.i2": "64 motori di sintesi e un motore FM a sei operatori, 8 tracce × 64 step, lock su ogni step",
     "emu.i3": "La FX lane, i gesti MFX, echo, riverbero ibrido, colore e mastering", "emu.i4": "8 uscite separate per traccia nella tua DAW, ogni parametro automatizzabile",
-    "emu.i5": "Una licenza personale che vale su tutti i tuoi computer, senza bisogno di internet", "emu.manual": "Scarica il manuale (PDF)",
-    "emu.fine": "L'emulatore è un download a pagamento. Manda l'ordine con il modulo: ti rispondo con il prezzo e il modo di pagamento, e dopo il pagamento ti mando per email i file per il tuo sistema e la tua licenza personale.",
+    "emu.i5": "Una licenza personale per il tuo computer, attivata senza connessione a internet", "emu.manual": "Scarica il manuale (PDF)",
+    "emu.fine": "L'emulatore è un download a pagamento. Manda l'ordine con il modulo: ti rispondo con il prezzo e il modo di pagamento, e dopo il pagamento ti mando per email i file per il tuo sistema. Installalo, mandami il codice del computer che ti mostra e ricevi la tua licenza personale per quel computer.",
     "emu.os": "Il tuo sistema", "emu.daw": "La tua DAW (facoltativo)", "emu.daw.ph": "Ableton Live, Bitwig, Reaper, standalone...", "emu.note": "Messaggio (facoltativo)", "emu.submit": "Prepara il mio ordine",
     "fm.i0": "chiedo un preventivo per un'unità fatta a mano",
     "res.eyebrow": "Costruita a mano, una alla volta · lista d'attesa aperta", "res.title": "Prenota una Drummatic", "res.vat": "IVA inclusa · indicativo",
@@ -1164,8 +1164,8 @@ footer .logo { color: var(--fg); }
     document.getElementById("e-msg").textContent = msg;
     document.getElementById("e-out").hidden = false;
     document.getElementById("e-out-text").textContent = lang === "it"
-      ? "L'ordine è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondo con il prezzo e il modo di pagamento, poi ti mando i file per " + os + " e la tua licenza."
-      : "Your order is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the price and how to pay, then I email you the files for " + os + " and your licence.";
+      ? "L'ordine è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondo con il prezzo e il modo di pagamento, poi ti mando i file per " + os + "; la licenza arriva quando mi mandi il codice del tuo computer."
+      : "Your order is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the price and how to pay, then I email you the files for " + os + "; the licence follows when you send me your computer code.";
     document.getElementById("e-addr").textContent = CONTACT;
     document.getElementById("e-mail").href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent(lines[0]) + "&body=" + encodeURIComponent(msg);
   });
