@@ -675,7 +675,7 @@ footer .logo { color: var(--fg); }
       <div class="field"><div class="chips"><label><input type="checkbox" id="e-ipad" name="ipad"> <span data-i18n="fm.ipad">I'm interested in the iPad app (coming soon): count me in</span></label></div></div>
       <div class="field"><label for="e-daw" data-i18n="emu.daw">Your DAW (optional)</label><input id="e-daw" name="daw" data-i18n-ph="emu.daw.ph" placeholder="Ableton Live, Bitwig, Reaper, standalone..."></div>
       <div class="field"><label for="e-note" data-i18n="emu.note">Message (optional)</label><textarea id="e-note" name="note" style="min-height:70px"></textarea></div>
-      <p class="fine" style="margin-top:0" data-i18n="emu.pay">69 euro · Payment by PayPal: after your order I send you the PayPal account to pay to. The files and the licence arrive by email.</p>
+      <p class="fine" style="margin-top:0" data-i18n="emu.pay">69 euro · Payment by PayPal: after your order I send you the PayPal account to pay to. The software reaches you by email within 24 hours of the payment, and the licence within 24 hours of sending me your computer code.</p>
       <div class="err" id="e-err" role="alert"></div>
       <button class="btn primary" type="submit" data-i18n="emu.submit">Prepare my order</button>
       <div class="out" id="e-out" hidden>
@@ -869,7 +869,7 @@ footer .logo { color: var(--fg); }
     "emu.i1": "Strumento VST3 e app standalone, per Windows, macOS o Linux", "emu.i2": "64 motori di sintesi e un motore FM a sei operatori, 8 tracce × 64 step, lock su ogni step",
     "emu.i3": "La FX lane, i gesti MFX, echo, riverbero ibrido, colore e mastering", "emu.i4": "8 uscite separate per traccia nella tua DAW, ogni parametro automatizzabile",
     "emu.i5": "Una licenza personale per il tuo computer, attivata senza connessione a internet", "emu.manual": "Scarica il manuale (PDF)",
-    "emu.fine": "L'emulatore costa 69 euro. Manda l'ordine con il modulo: ti rispondo con l'account PayPal su cui fare il versamento, e dopo il pagamento ti mando per email i file per il tuo sistema. Installalo, mandami il codice del computer che ti mostra e ricevi la tua licenza personale per quel computer.", "emu.price": "VST3 + standalone", "emu.pay": "69 euro · Pagamento con PayPal: dopo l'ordine ti mando l'account PayPal su cui pagare. I file e la licenza arrivano per email.",
+    "emu.fine": "L'emulatore costa 69 euro. Manda l'ordine con il modulo: ti rispondo con l'account PayPal su cui fare il versamento, e dopo il pagamento ti mando per email i file per il tuo sistema. Installalo, mandami il codice del computer che ti mostra e ricevi la tua licenza personale per quel computer.", "emu.price": "VST3 + standalone", "emu.pay": "69 euro · Pagamento con PayPal: dopo l'ordine ti mando l'account PayPal su cui pagare. Il software ti arriva per email entro 24 ore dal pagamento, e la licenza entro 24 ore da quando mi mandi il codice del computer.",
     "emu.os": "Il tuo sistema", "emu.daw": "La tua DAW (facoltativo)", "emu.daw.ph": "Ableton Live, Bitwig, Reaper, standalone...", "emu.note": "Messaggio (facoltativo)", "emu.submit": "Prepara il mio ordine",
     "fm.i0": "chiedo un preventivo per un'unità fatta a mano",
     "fm.ipad": "Mi interessa l'app per iPad (in arrivo): contatemi",
@@ -1183,8 +1183,8 @@ footer .logo { color: var(--fg); }
     document.getElementById("e-msg").textContent = msg;
     document.getElementById("e-out").hidden = false;
     document.getElementById("e-out-text").textContent = lang === "it"
-      ? "L'ordine è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondo con l'account PayPal su cui versare i 69 euro, poi ti mando i file per " + os + "; la licenza arriva quando mi mandi il codice del tuo computer."
-      : "Your order is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the PayPal account for the payment of 69 euro, then I email you the files for " + os + "; the licence follows when you send me your computer code.";
+      ? "L'ordine è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondo con l'account PayPal su cui versare i 69 euro. Entro 24 ore dal pagamento ti mando i file per " + os + ", ed entro 24 ore da quando ricevo il codice del tuo computer, la licenza."
+      : "Your order is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the PayPal account for the payment of 69 euro. Within 24 hours of the payment I email you the files for " + os + ", and within 24 hours of receiving your computer code, your licence.";
     document.getElementById("e-addr").textContent = CONTACT;
     document.getElementById("e-mail").href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent(lines[0]) + "&body=" + encodeURIComponent(msg);
   });
