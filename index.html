@@ -233,6 +233,7 @@ figcaption { font-size: 14px; color: var(--faint); }
 .emu-shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
 .emu-price { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 2px; text-align: right; background: var(--warm); color: var(--ink); border-radius: 4px; padding: 8px 12px; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
 .emu-price b { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); line-height: 1; letter-spacing: .02em; }
+.emu-price b i { font-style: normal; font-family: var(--f-mono); font-size: .42em; letter-spacing: .08em; margin-left: .3em; vertical-align: .55em; }
 .emu-price small { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 form.wait { display: grid; gap: 14px; border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 3vw, 28px); background: var(--panel); }
 .field { display: grid; gap: 6px; min-width: 0; }
@@ -645,7 +646,7 @@ footer .logo { color: var(--fg); }
       <h2 id="h-emu" class="display" style="font-size:var(--s3);margin-top:12px" data-i18n="emu.title">Play the machine on your computer before it reaches you</h2>
       <figure class="emu-shot">
         <img src="img/emulator.jpg" width="1424" height="820" loading="lazy" alt="The Drummatic emulator window: the machine's panel with its screen, knobs and keys">
-        <span class="emu-price"><b>69 €</b><small data-i18n="emu.price">VST3 + standalone</small></span>
+        <span class="emu-price"><b>69<i>EUR</i></b><small data-i18n="emu.price">VST3 + standalone</small></span>
       </figure>
       <p class="lede" data-i18n="emu.lede">The Drummatic emulator is the machine's own engine as a VST3 instrument and a standalone app. It runs the same synthesis engines, the same sequencer and the same effects as the hardware, so it sounds exactly like Drummatic: a project made in the emulator plays the same on the machine.</p>
       <ul class="incl">
@@ -657,7 +658,7 @@ footer .logo { color: var(--fg); }
         <li data-i18n="emu.i6">An iPad app is on the way: tick the box in the form if you want it, the more requests the sooner it comes</li>
       </ul>
       <p style="margin-top:22px"><a class="btn" href="manual/Drummatic-Emulator-Manual.pdf" download data-i18n="emu.manual">Download the manual (PDF)</a></p>
-      <p class="fine" data-i18n="emu.fine">The emulator costs 69 €. Send the order with the form: I reply with the PayPal account to send the payment to, and after the payment I email you the files for your system. Install it, send me the computer code it shows, and you receive your personal licence for that computer.</p>
+      <p class="fine" data-i18n="emu.fine">The emulator costs 69 euro. Send the order with the form: I reply with the PayPal account to send the payment to, and after the payment I email you the files for your system. Install it, send me the computer code it shows, and you receive your personal licence for that computer.</p>
     </div>
     <form class="wait" id="emu" novalidate>
       <div class="two">
@@ -674,7 +675,7 @@ footer .logo { color: var(--fg); }
       <div class="field"><div class="chips"><label><input type="checkbox" id="e-ipad" name="ipad"> <span data-i18n="fm.ipad">I'm interested in the iPad app (coming soon): count me in</span></label></div></div>
       <div class="field"><label for="e-daw" data-i18n="emu.daw">Your DAW (optional)</label><input id="e-daw" name="daw" data-i18n-ph="emu.daw.ph" placeholder="Ableton Live, Bitwig, Reaper, standalone..."></div>
       <div class="field"><label for="e-note" data-i18n="emu.note">Message (optional)</label><textarea id="e-note" name="note" style="min-height:70px"></textarea></div>
-      <p class="fine" style="margin-top:0" data-i18n="emu.pay">69 € · Payment by PayPal: after your order I send you the PayPal account to pay to. The files and the licence arrive by email.</p>
+      <p class="fine" style="margin-top:0" data-i18n="emu.pay">69 euro · Payment by PayPal: after your order I send you the PayPal account to pay to. The files and the licence arrive by email.</p>
       <div class="err" id="e-err" role="alert"></div>
       <button class="btn primary" type="submit" data-i18n="emu.submit">Prepare my order</button>
       <div class="out" id="e-out" hidden>
@@ -868,7 +869,7 @@ footer .logo { color: var(--fg); }
     "emu.i1": "Strumento VST3 e app standalone, per Windows, macOS o Linux", "emu.i2": "64 motori di sintesi e un motore FM a sei operatori, 8 tracce × 64 step, lock su ogni step",
     "emu.i3": "La FX lane, i gesti MFX, echo, riverbero ibrido, colore e mastering", "emu.i4": "8 uscite separate per traccia nella tua DAW, ogni parametro automatizzabile",
     "emu.i5": "Una licenza personale per il tuo computer, attivata senza connessione a internet", "emu.manual": "Scarica il manuale (PDF)",
-    "emu.fine": "L'emulatore costa 69 €. Manda l'ordine con il modulo: ti rispondo con l'account PayPal su cui fare il versamento, e dopo il pagamento ti mando per email i file per il tuo sistema. Installalo, mandami il codice del computer che ti mostra e ricevi la tua licenza personale per quel computer.", "emu.price": "VST3 + standalone", "emu.pay": "69 € · Pagamento con PayPal: dopo l'ordine ti mando l'account PayPal su cui pagare. I file e la licenza arrivano per email.",
+    "emu.fine": "L'emulatore costa 69 euro. Manda l'ordine con il modulo: ti rispondo con l'account PayPal su cui fare il versamento, e dopo il pagamento ti mando per email i file per il tuo sistema. Installalo, mandami il codice del computer che ti mostra e ricevi la tua licenza personale per quel computer.", "emu.price": "VST3 + standalone", "emu.pay": "69 euro · Pagamento con PayPal: dopo l'ordine ti mando l'account PayPal su cui pagare. I file e la licenza arrivano per email.",
     "emu.os": "Il tuo sistema", "emu.daw": "La tua DAW (facoltativo)", "emu.daw.ph": "Ableton Live, Bitwig, Reaper, standalone...", "emu.note": "Messaggio (facoltativo)", "emu.submit": "Prepara il mio ordine",
     "fm.i0": "chiedo un preventivo per un'unità fatta a mano",
     "fm.ipad": "Mi interessa l'app per iPad (in arrivo): contatemi",
@@ -1173,7 +1174,7 @@ footer .logo { color: var(--fg); }
       "Drummatic – " + (lang === "it" ? "ordine dell'emulatore VST3" : "VST3 emulator order"),
       (lang === "it" ? "Nome: " : "Name: ") + name, "Email: " + email,
       (lang === "it" ? "Sistema: " : "System: ") + os,
-      (lang === "it" ? "Prezzo: 69 € (pagamento con PayPal)" : "Price: 69 € (payment by PayPal)"),
+      (lang === "it" ? "Prezzo: 69 euro (pagamento con PayPal)" : "Price: 69 euro (payment by PayPal)"),
       "DAW: " + (document.getElementById("e-daw").value.trim() || "-")
     ];
     if (document.getElementById("e-ipad").checked) lines.push(lang === "it" ? "App per iPad: mi interessa" : "iPad app: interested");
@@ -1182,8 +1183,8 @@ footer .logo { color: var(--fg); }
     document.getElementById("e-msg").textContent = msg;
     document.getElementById("e-out").hidden = false;
     document.getElementById("e-out-text").textContent = lang === "it"
-      ? "L'ordine è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondo con l'account PayPal su cui versare i 69 €, poi ti mando i file per " + os + "; la licenza arriva quando mi mandi il codice del tuo computer."
-      : "Your order is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the PayPal account for the payment of 69 €, then I email you the files for " + os + "; the licence follows when you send me your computer code.";
+      ? "L'ordine è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondo con l'account PayPal su cui versare i 69 euro, poi ti mando i file per " + os + "; la licenza arriva quando mi mandi il codice del tuo computer."
+      : "Your order is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the PayPal account for the payment of 69 euro, then I email you the files for " + os + "; the licence follows when you send me your computer code.";
     document.getElementById("e-addr").textContent = CONTACT;
     document.getElementById("e-mail").href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent(lines[0]) + "&body=" + encodeURIComponent(msg);
   });
