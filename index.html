@@ -269,6 +269,7 @@ footer .logo { color: var(--fg); }
       <a href="#build" data-i18n="nav.build">Build</a>
       <a href="#evolve" data-i18n="nav.evolve">Updates</a>
       <a href="#specs" data-i18n="nav.specs">Specs</a>
+      <a href="#emulator" data-i18n="nav.emu">Emulator</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="lang-en" aria-pressed="true">EN</button>
@@ -631,13 +632,59 @@ footer .logo { color: var(--fg); }
   </div>
 </section>
 
+<!-- ======================================================== EMULATOR (paid VST3) -->
+<section id="emulator" class="reserve" aria-labelledby="h-emu" style="background:#101115">
+  <div class="wrap reserve-grid">
+    <div>
+      <span class="eyebrow" data-i18n="emu.eyebrow">Try it now · the Drummatic emulator</span>
+      <h2 id="h-emu" class="display" style="font-size:var(--s3);margin-top:12px" data-i18n="emu.title">Play the machine on your computer before it reaches you</h2>
+      <p class="lede" data-i18n="emu.lede">The Drummatic emulator is the machine's own engine as a VST3 instrument and a standalone app. It runs the same synthesis engines, the same sequencer and the same effects as the hardware, so it sounds exactly like Drummatic: a project made in the emulator plays the same on the machine.</p>
+      <ul class="incl">
+        <li data-i18n="emu.i1">VST3 instrument and standalone app, for Windows, macOS or Linux</li>
+        <li data-i18n="emu.i2">64 synthesis engines and a six-operator FM engine, 8 tracks × 64 steps, locks on every step</li>
+        <li data-i18n="emu.i3">The FX lane, the MFX gestures, echo, hybrid reverb, colour and mastering</li>
+        <li data-i18n="emu.i4">8 separate track outputs in your DAW, every parameter automatable</li>
+        <li data-i18n="emu.i5">A personal licence that works on all your computers, no internet needed</li>
+      </ul>
+      <p style="margin-top:22px"><a class="btn" href="manual/Drummatic-Emulator-Manual.pdf" download data-i18n="emu.manual">Download the manual (PDF)</a></p>
+      <p class="fine" data-i18n="emu.fine">The emulator is a paid download. Send the order with the form: I reply with the price and how to pay, and after the payment I email you the files for your system and your personal licence.</p>
+    </div>
+    <form class="wait" id="emu" novalidate>
+      <div class="two">
+        <div class="field"><label for="e-name" data-i18n="fm.name">Name</label><input id="e-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="e-email" data-i18n="fm.email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><span class="lbl" data-i18n="emu.os">Your system</span>
+        <div class="chips">
+          <label><input type="radio" name="os" value="Windows" checked> <span>Windows</span></label>
+          <label><input type="radio" name="os" value="macOS"> <span>macOS</span></label>
+          <label><input type="radio" name="os" value="Linux"> <span>Linux</span></label>
+        </div>
+      </div>
+      <div class="field"><label for="e-daw" data-i18n="emu.daw">Your DAW (optional)</label><input id="e-daw" name="daw" data-i18n-ph="emu.daw.ph" placeholder="Ableton Live, Bitwig, Reaper, standalone..."></div>
+      <div class="field"><label for="e-note" data-i18n="emu.note">Message (optional)</label><textarea id="e-note" name="note" style="min-height:70px"></textarea></div>
+      <div class="err" id="e-err" role="alert"></div>
+      <button class="btn primary" type="submit" data-i18n="emu.submit">Prepare my order</button>
+      <div class="out" id="e-out" hidden>
+        <p id="e-out-text"></p>
+        <pre id="e-msg"></pre>
+        <div class="row">
+          <button class="btn" type="button" id="e-copy" data-i18n="fm.copy">Copy message</button>
+          <span class="addr" id="e-addr"></span>
+          <a class="btn primary" id="e-mail" href="#" data-i18n="fm.mail">Send by email</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- ======================================================== RESERVE -->
 <section id="reserve" class="reserve" aria-labelledby="h-res">
   <div class="wrap reserve-grid">
     <div>
-      <span class="eyebrow" data-i18n="res.eyebrow">First run · waitlist open</span>
+      <span class="eyebrow" data-i18n="res.eyebrow">Built by hand, one at a time · waitlist open</span>
       <h2 id="h-res" class="display" style="font-size:var(--s3);margin-top:12px" data-i18n="res.title">Reserve a Drummatic</h2>
-      <p class="lede" data-i18n="res.lede">The first machines are built in a small run, by hand. Joining the waitlist costs nothing and commits you to nothing: you get the final price and date before anyone is asked to pay.</p>
+      <p class="lede" data-i18n="res.lede">Right now Drummatic cannot go into commercial series production. What I can do is build and ship single machines, one at a time, the way an artisan's workshop does. Ask for a quote for one unit and I reply with the build time and the cost. Joining the waitlist for a future series costs nothing and commits you to nothing.</p>
       <ul class="incl">
         <li data-i18n="res.i1">Drummatic with the latest LazerDrum installed</li>
         <li data-i18n="res.i2">27 W USB-C power supply</li>
@@ -657,7 +704,8 @@ footer .logo { color: var(--fg); }
       </div>
       <div class="field"><span class="lbl" data-i18n="fm.intent">I am</span>
         <div class="chips">
-          <label><input type="radio" name="intent" id="f-i1" value="buy" checked> <span data-i18n="fm.i1">ready to buy the first run</span></label>
+          <label><input type="radio" name="intent" id="f-i0" value="quote" checked> <span data-i18n="fm.i0">asking for a quote for one handmade unit</span></label>
+          <label><input type="radio" name="intent" id="f-i1" value="buy"> <span data-i18n="fm.i1">ready to buy when a series run starts</span></label>
           <label><input type="radio" name="intent" id="f-i2" value="interested"> <span data-i18n="fm.i2">interested, want details</span></label>
           <label><input type="radio" name="intent" id="f-i3" value="follow"> <span data-i18n="fm.i3">following the project</span></label>
         </div>
@@ -698,7 +746,7 @@ footer .logo { color: var(--fg); }
   <div class="wrap">
     <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="logo">DRUMMATIC</span>
-    <p><span data-i18n="foot.contact">Contact</span> · <a href="mailto:drummaticmachine@gmail.com" style="color:var(--fg)">drummaticmachine@gmail.com</a></p>
+    <p><span data-i18n="foot.contact">Contact, orders and information</span> · <a href="mailto:drummaticmachine@gmail.com" style="color:var(--fg)">drummaticmachine@gmail.com</a></p>
     <p data-i18n="foot.p">Designed and assembled in Rome. Renders made from the production CAD files; audio rendered by the LazerDrum firmware.</p>
   </div>
 </footer>
@@ -712,7 +760,7 @@ footer .logo { color: var(--fg); }
 
   // ------------------------------------------------------------ translations (English is in the page)
   var IT = {
-    "nav.sound": "Suono", "nav.instrument": "Strumento", "nav.engines": "Motori", "nav.build": "Costruzione", "nav.evolve": "Aggiornamenti", "nav.specs": "Dati tecnici",
+    "nav.sound": "Suono", "nav.instrument": "Strumento", "nav.engines": "Motori", "nav.build": "Costruzione", "nav.evolve": "Aggiornamenti", "nav.specs": "Dati tecnici", "nav.emu": "Emulatore",
     "cta.short": "Prenota",
     "hero.alt": "Drummatic in alluminio anodizzato nero, tasti accesi nei colori delle tracce, il sequencer LazerDrum sullo schermo touch",
     "hero.eyebrow": "Drum machine · firmware LazerDrum 2.7",
@@ -802,14 +850,22 @@ footer .logo { color: var(--fg); }
     "sp.k12": "Dimensioni", "sp.v12": "356 × 230 mm, alta 45 mm davanti e 75 mm dietro, più i piedini",
     "sp.k13": "Aggiornamenti", "sp.v13": "Da chiavetta USB, per lo strumento e per il controller dei tasti",
     "sp.k14": "Assemblaggio", "sp.v14": "Assemblata e collaudata a mano a Roma",
-    "res.eyebrow": "Prima serie · lista d'attesa aperta", "res.title": "Prenota una Drummatic", "res.vat": "IVA inclusa · indicativo",
-    "res.lede": "Le prime macchine vengono costruite a mano, in una piccola serie. Entrare in lista d'attesa non costa niente e non impegna: ricevi prezzo e data definitivi prima che a qualcuno venga chiesto di pagare.",
+    "emu.eyebrow": "Provala subito · l'emulatore Drummatic", "emu.title": "Suona la macchina sul tuo computer prima che arrivi a te",
+    "emu.lede": "L'emulatore Drummatic è il motore della macchina come strumento VST3 e come app standalone. Usa gli stessi motori di sintesi, lo stesso sequencer e gli stessi effetti dell'hardware, quindi suona esattamente come la Drummatic: un progetto fatto nell'emulatore suona uguale sulla macchina.",
+    "emu.i1": "Strumento VST3 e app standalone, per Windows, macOS o Linux", "emu.i2": "64 motori di sintesi e un motore FM a sei operatori, 8 tracce × 64 step, lock su ogni step",
+    "emu.i3": "La FX lane, i gesti MFX, echo, riverbero ibrido, colore e mastering", "emu.i4": "8 uscite separate per traccia nella tua DAW, ogni parametro automatizzabile",
+    "emu.i5": "Una licenza personale che vale su tutti i tuoi computer, senza bisogno di internet", "emu.manual": "Scarica il manuale (PDF)",
+    "emu.fine": "L'emulatore è un download a pagamento. Manda l'ordine con il modulo: ti rispondo con il prezzo e il modo di pagamento, e dopo il pagamento ti mando per email i file per il tuo sistema e la tua licenza personale.",
+    "emu.os": "Il tuo sistema", "emu.daw": "La tua DAW (facoltativo)", "emu.daw.ph": "Ableton Live, Bitwig, Reaper, standalone...", "emu.note": "Messaggio (facoltativo)", "emu.submit": "Prepara il mio ordine",
+    "fm.i0": "chiedo un preventivo per un'unità fatta a mano",
+    "res.eyebrow": "Costruita a mano, una alla volta · lista d'attesa aperta", "res.title": "Prenota una Drummatic", "res.vat": "IVA inclusa · indicativo",
+    "res.lede": "In questo periodo non è possibile avviare una produzione commerciale in serie della Drummatic. Posso però costruire e spedire singole macchine, una alla volta, come fa la bottega di un artigiano. Chiedi un preventivo per un'unità e ti rispondo con i tempi e i costi di produzione. Entrare in lista d'attesa per una serie futura non costa niente e non impegna.",
     "res.i1": "Drummatic con l'ultimo LazerDrum installato", "res.i2": "Alimentatore USB-C da 27 W", "res.i3": "Tutti gli aggiornamenti del firmware, gratis", "res.i4": "Il manuale completo in PDF",
     "res.fine": "Le immagini di questa pagina sono ricostruzioni fatte dai file di progetto per la produzione.",
     "fm.name": "Nome", "fm.email": "Email", "fm.country": "Paese", "fm.qty": "Quantità", "fm.intent": "Sono",
-    "fm.i1": "pronto a comprare la prima serie", "fm.i2": "interessato, voglio i dettagli", "fm.i3": "uno che segue il progetto",
+    "fm.i1": "pronto a comprare quando parte una serie", "fm.i2": "interessato, voglio i dettagli", "fm.i3": "uno che segue il progetto",
     "fm.idea": "Cosa dovrebbe diventare Drummatic?", "fm.idea.ph": "Una funzione, un firmware, un suono che ti manca",
-    "fm.submit": "Prepara la mia richiesta", "fm.copy": "Copia il messaggio", "fm.copyaddr": "Copia l'indirizzo", "fm.mail": "Invia con la tua email", "foot.contact": "Contatti",
+    "fm.submit": "Prepara la mia richiesta", "fm.copy": "Copia il messaggio", "fm.copyaddr": "Copia l'indirizzo", "fm.mail": "Invia con la tua email", "foot.contact": "Contatti, ordini e informazioni",
     "faq.title": "Domande",
     "q1": "Serve un computer?", "a1": "No. Drummatic è uno strumento autonomo: la accendi, la suoni, colleghi cuffie o mixer alle uscite. Un computer o un telefono sulla stessa rete possono aprire una copia virtuale del pannello nel browser: comodo, ma non necessario.",
     "q2": "Può far girare altro oltre a LazerDrum?", "a2": "È l'idea su cui è costruita. Il pannello ha solo diciture neutre e i tasti hanno il nome sullo schermo, così un firmware diverso può farne uno strumento diverso. LazerDrum è il primo.",
@@ -1054,9 +1110,10 @@ footer .logo { color: var(--fg); }
     var name = document.getElementById("f-name").value.trim(), email = document.getElementById("f-email").value.trim();
     if (!name) { err.textContent = lang === "it" ? "Scrivi il tuo nome." : "Please add your name."; document.getElementById("f-name").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = lang === "it" ? "Controlla l'indirizzo email: manca una parte." : "Check the email address: part of it is missing."; document.getElementById("f-email").focus(); return; }
-    var intent = (form.querySelector("input[name=intent]:checked") || {}).value || "buy";
+    var intent = (form.querySelector("input[name=intent]:checked") || {}).value || "quote";
+    var quote = intent === "quote";
     var lines = [
-      "Drummatic – " + (lang === "it" ? "lista d'attesa" : "waitlist"),
+      "Drummatic – " + (quote ? (lang === "it" ? "richiesta di preventivo per un'unità" : "quote request for one unit") : (lang === "it" ? "lista d'attesa" : "waitlist")),
       (lang === "it" ? "Nome: " : "Name: ") + name, "Email: " + email,
       (lang === "it" ? "Paese: " : "Country: ") + (document.getElementById("f-country").value.trim() || "-"),
       (lang === "it" ? "Quantità: " : "Units: ") + document.getElementById("f-qty").value,
@@ -1068,7 +1125,9 @@ footer .logo { color: var(--fg); }
     var out = document.getElementById("f-out"); out.hidden = false;
     var addr = document.getElementById("f-addr"), ca = document.getElementById("f-copyaddr");
     if (CONTACT) {
-      document.getElementById("f-out-text").textContent = lang === "it" ? "Il messaggio è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondiamo con prezzo e data appena sono definitivi." : "Your request is ready. Send it with the button (your email app opens with everything written in) or copy it to this address; we reply with the final price and date as soon as they are set.";
+      document.getElementById("f-out-text").textContent = quote
+        ? (lang === "it" ? "La richiesta è pronta. Inviala con il pulsante (si apre la tua email con tutto già scritto) oppure copiala e mandala a questo indirizzo: ti rispondo con i tempi e i costi di produzione di un'unità." : "Your request is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the build time and the cost of one unit.")
+        : (lang === "it" ? "Il messaggio è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondiamo con prezzo e data appena sono definitivi." : "Your request is ready. Send it with the button (your email app opens with everything written in) or copy it to this address; we reply with the final price and date as soon as they are set.");
       addr.textContent = CONTACT; ca.hidden = false;
       var ml = document.getElementById("f-mail");   // one tap: the visitor's own email app with the request written in
       ml.href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent(lines[0]) + "&body=" + encodeURIComponent(msg); ml.hidden = false;
@@ -1084,6 +1143,36 @@ footer .logo { color: var(--fg); }
   }
   document.getElementById("f-copy").addEventListener("click", function (e) { copy(document.getElementById("f-msg").textContent, e.currentTarget); });
   document.getElementById("f-copyaddr").addEventListener("click", function (e) { copy(CONTACT, e.currentTarget); });
+
+  // ------------------------------------------------------------ the emulator: the page prepares the order email
+  var emu = document.getElementById("emu");
+  emu.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = document.getElementById("e-err"); err.textContent = "";
+    var name = document.getElementById("e-name").value.trim(), email = document.getElementById("e-email").value.trim();
+    if (!name) { err.textContent = lang === "it" ? "Scrivi il tuo nome." : "Please add your name."; document.getElementById("e-name").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = lang === "it" ? "Controlla l'indirizzo email: manca una parte." : "Check the email address: part of it is missing."; document.getElementById("e-email").focus(); return; }
+    var os = (emu.querySelector("input[name=os]:checked") || {}).value || "Windows";
+    var lines = [
+      "Drummatic – " + (lang === "it" ? "ordine dell'emulatore VST3" : "VST3 emulator order"),
+      (lang === "it" ? "Nome: " : "Name: ") + name, "Email: " + email,
+      (lang === "it" ? "Sistema: " : "System: ") + os,
+      "DAW: " + (document.getElementById("e-daw").value.trim() || "-")
+    ];
+    var note = document.getElementById("e-note").value.trim(); if (note) lines.push((lang === "it" ? "Messaggio: " : "Message: ") + note);
+    var msg = lines.join("\n");
+    document.getElementById("e-msg").textContent = msg;
+    document.getElementById("e-out").hidden = false;
+    document.getElementById("e-out-text").textContent = lang === "it"
+      ? "L'ordine è pronto. Invialo con il pulsante (si apre la tua email con tutto già scritto) oppure copialo e mandalo a questo indirizzo: ti rispondo con il prezzo e il modo di pagamento, poi ti mando i file per " + os + " e la tua licenza."
+      : "Your order is ready. Send it with the button (your email app opens with everything written in) or copy it to this address: I reply with the price and how to pay, then I email you the files for " + os + " and your licence.";
+    document.getElementById("e-addr").textContent = CONTACT;
+    document.getElementById("e-mail").href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent(lines[0]) + "&body=" + encodeURIComponent(msg);
+  });
+  document.getElementById("e-copy").addEventListener("click", function (e) {
+    var btn = e.currentTarget, t = document.getElementById("e-msg").textContent;
+    try { navigator.clipboard.writeText(t).then(function () { var o = btn.innerHTML; btn.innerHTML = lang === "it" ? "Copiato" : "Copied"; setTimeout(function () { btn.innerHTML = o; }, 1600); }); } catch (x) {}
+  });
 
   // ------------------------------------------------------------ start
   collectEn();
